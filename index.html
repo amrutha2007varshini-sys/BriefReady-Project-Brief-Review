@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriefReady | Project Brief Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div>
+            <h1>BriefReady</h1>
+            <p>From Confusion to Clarity</p>
+        </div>
+        <span class="header-tag">PROJECT MANAGEMENT</span>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <span class="eyebrow">SMART PROJECT PLANNING</span>
+        <h2>Turn Client Requests Into Clear Project Briefs</h2>
+        <p>Understand requirements, identify missing details and prepare a professional project brief before development begins.</p>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="card" id="dashboard">
+        <div class="section-heading">
+            <div>
+                <h2>My Project Dashboard</h2>
+                <p class="help-text">Manage your saved client projects.</p>
+            </div>
+            <span class="small-tag">MY WORKSPACE</span>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <span class="stat-number" id="totalProjects">0</span>
+                <span class="stat-label">Total Projects</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="completedProjects">0</span>
+                <span class="stat-label">Completed</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="pendingProjects">0</span>
+                <span class="stat-label">In Progress</span>
+            </div>
+        </div>
+
+        <h3 class="subheading">Saved Projects</h3>
+        <div id="savedProjects">
+            <p class="empty-message">No saved projects yet. Analyse a request and save your first project.</p>
+        </div>
+    </section>
+
+    <!-- REQUEST INPUT -->
+    <section class="card" id="inputSection">
+        <div class="section-heading">
+            <div>
+                <h2>New Project Analysis</h2>
+                <p class="help-text">Paste the client's original message below.</p>
+            </div>
+            <span class="step-tag">STEP 01</span>
+        </div>
+
+        <label for="projectName">Project Name</label>
+        <input type="text" id="projectName" placeholder="Example: Bakery Website">
+
+        <label for="projectRequest">Original Client Request</label>
+        <textarea id="projectRequest" placeholder="Example: I need a modern website for my bakery with a home page, menu page and contact page. Customers should be able to order cakes online. I will provide the logo and images. The developer should complete it within two weeks."></textarea>
+
+        <div class="button-row">
+            <button id="analyseBtn">Analyse Request</button>
+            <button id="clearBtn" class="button-light">Clear</button>
+        </div>
+        <p class="input-note">Tip: Include the client's complete message for a more useful analysis.</p>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="results">
+
+        <div class="results-title">
+            <div>
+                <span class="eyebrow">ANALYSIS REPORT</span>
+                <h2>Project Analysis</h2>
+                <p class="help-text">Review and improve the extracted project requirements.</p>
+            </div>
+            <span class="step-tag">STEP 02</span>
+        </div>
+
+        <!-- SCORE -->
+        <section class="card score-card">
+            <div>
+                <h3>Brief Completeness Score</h3>
+                <p class="help-text">Based on the eight requirement categories below.</p>
+            </div>
+            <div class="score-circle" id="scoreCircle">
+                <span id="scoreNumber">0%</span>
+            </div>
+            <p id="scoreText">Analyse a request to calculate its completeness.</p>
+            <div class="progress-track">
+                <div id="scoreBar" class="progress-fill"></div>
+            </div>
+        </section>
+
+        <!-- STATUS SUMMARY -->
+        <div class="dashboard-grid summary-grid">
+            <div class="stat-card confirmed-stat">
+                <span class="stat-number" id="confirmedCount">0</span>
+                <span class="stat-label">Confirmed</span>
+            </div>
+            <div class="stat-card unclear-stat">
+                <span class="stat-number" id="unclearCount">0</span>
+                <span class="stat-label">Unclear</span>
+            </div>
+            <div class="stat-card missing-stat">
+                <span class="stat-number" id="missingCount">0</span>
+                <span class="stat-label">Missing</span>
+            </div>
+        </div>
+
+        <!-- ORIGINAL REQUEST -->
+        <section class="card">
+            <h3>Original Client Message</h3>
+            <div id="originalRequest" class="original-message"></div>
+        </section>
+
+        <!-- REQUIREMENTS -->
+        <section class="card">
+            <div class="section-heading">
+                <div>
+                    <h3>Requirement Analysis</h3>
+                    <p class="help-text">Edit the extracted details and change their status when needed.</p>
+                </div>
+                <span class="small-tag">EDITABLE</span>
+            </div>
+            <div id="analysisList"></div>
+        </section>
+
+        <!-- VAGUE WORDS -->
+        <section class="card">
+            <h3>Vague Words Detected</h3>
+            <p class="help-text">These words may need more specific explanations from the client.</p>
+            <div id="vagueWords" class="tag-area"></div>
+        </section>
+
+        <!-- PRIORITY -->
+        <section class="card">
+            <h3>Smart Priority Detection</h3>
+            <p class="help-text">Resolve important unanswered details before development begins.</p>
+            <div id="priorityList"></div>
+        </section>
+
+        <!-- GENERATED BRIEF -->
+        <section class="card" id="briefSection">
+            <div class="section-heading">
+                <div>
+                    <h3>Generated Project Brief</h3>
+                    <p class="help-text">Review and edit the brief before sharing it.</p>
+                </div>
+                <span class="small-tag">EDITABLE</span>
+            </div>
+
+            <textarea id="generatedBrief" class="brief-editor" placeholder="Your generated project brief will appear here."></textarea>
+
+            <div class="button-row">
+                <button id="copyBriefBtn">Copy Project Brief</button>
+                <button id="saveProjectBtn">Save Project</button>
+                <button id="exportPdfBtn" class="button-light">Export PDF</button>
+            </div>
+        </section>
+
+        <!-- CHECKLIST -->
+        <section class="card">
+            <h3>Project Checklist</h3>
+            <p class="help-text">Track the details that need to be confirmed.</p>
+            <div id="checklist"></div>
+        </section>
+
+        <!-- QUESTIONS -->
+        <section class="card">
+            <div class="section-heading">
+                <div>
+                    <h3>Questions to Ask the Client</h3>
+                    <p class="help-text">Prioritised questions to clarify the project.</p>
+                </div>
+            </div>
+            <div id="questionsList"></div>
+            <button id="copyQuestionsBtn" class="button-light">Copy All Questions</button>
+        </section>
+
+    </section>
+
+</main>
+
+<footer>
+    <h3>BriefReady</h3>
+    <p>Clear Requirements. Better Projects.</p>
+    <p class="footer-small">A project planning and requirement clarification tool.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
